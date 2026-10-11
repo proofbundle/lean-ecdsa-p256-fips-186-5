@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name = "algo-ecdsa-p256"
+version = "0.1.0"
+# `lake build` builds the audited library (parameters, SHA-256, arithmetic, curve/ECDSA implementation, theorems,
+# KATs, hostile suites, audit). The differential-test CLI `ecdsa-cli` is a separate executable root outside the
+# library's globs; build it explicitly with `lake build ecdsa-cli`.
+defaultTargets = ["ECDSAP256"]
+
+[[lean_lib]]
+name = "ECDSAP256"
+srcDir = "lean"
+roots = ["ECDSAP256"]
+globs = ["ECDSAP256TablesX", "ECDSAP256TablesA", "ECDSAP256Params", "ECDSAP256Sha256", "ECDSAP256Arith", "ECDSAP256", "ECDSAP256Vectors", "ECDSAP256KAT1", "ECDSAP256KAT2", "ECDSAP256KAT3", "ECDSAP256KAT4", "ECDSAP256KAT5", "ECDSAP256KAT6", "ECDSAP256KAT7", "ECDSAP256KAT8", "ECDSAP256KAT9"]
+
+[[lean_exe]]
+name = "ecdsa-cli"
+srcDir = "lean"
+root = "ECDSAP256Main"

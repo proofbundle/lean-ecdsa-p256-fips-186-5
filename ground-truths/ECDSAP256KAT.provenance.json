@@ -1,0 +1,123 @@
+{
+ "generator": "tools/gen_ecdsa_kats.py",
+ "sources": {
+  "rfc6979.txt": "456e8f17558fdbd206f968b96fc6f1b4a71ea331ab30ad17f711ab3adaa7d701",
+  "acvp-ECDSA-SigGen-FIPS186-5-internalProjection.json": "025a8ae9906d49e387d7c12fc8b721661797faf8ab39cef16ec8809d788a8a3d",
+  "NIST.SP.800-186.pdf": "53c7cf3340528aaa0a7bbeaef947f2099568192367d4341a7d4abceb55f78432",
+  "ECDSAP256Params.provenance.json": "b372bcbd82a4842f440320e336337dd8d0bc988daee3a387b20770ae4f25dfe7"
+ },
+ "curve": {
+  "p": "0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff",
+  "n": "0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551",
+  "a": "0xffffffff00000001000000000000000000000000fffffffffffffffffffffffc",
+  "b": "0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b",
+  "Gx": "0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+  "Gy": "0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5"
+ },
+ "rfc6979_A_2_5": {
+  "section_lines": [
+   1799,
+   1910
+  ],
+  "q_line": 1805,
+  "x": "0xc9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+  "x_line": 1810,
+  "Ux": "0x60fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb6",
+  "Ux_line": 1814,
+  "Uy": "0x7903fe1008b8bc99a41ae9e95628bc64f2f1b20c2d7e9f5177a3c294d4462299",
+  "Uy_line": 1816,
+  "vectors": [
+   {
+    "name": "sample",
+    "message_ascii": "sample",
+    "message_hex": "73616d706c65",
+    "header_line": 1830,
+    "k": "0xa6e3c57dd01abe90086538398355dd4c3b17aa873382b0f24d6129493d8aad60",
+    "k_line": 1831,
+    "r": "0xefd48b2aacb6a8fd1140dd9cd45e81d69d2c877b56aaf991c34d0ea84eaf3716",
+    "r_line": 1832,
+    "s": "0xf7cb1c942d657c41d436c7a1b6e29f65f3e900dbb9aff4064dc4ab2f843acda8",
+    "s_line": 1833,
+    "high_s": true,
+    "checkpoints": {
+     "h1": "af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf",
+     "K1": "122db1de98dae4dfa33f2da8e98494c80bff807b479fd79261b37e25f267ee58",
+     "V1": "c9947803a747fc60c23535fdcc13b5ca566b48221ca67d4964d22daa48275844",
+     "K2": "b6d4f98ebae70aa15a2238ade4e20ab323fc1e777d22f0c582d8ef2e6ba73569",
+     "V2": "bae57fe256de2de806b10635497237e7bae96754582566384c47c6c3416494d1"
+    },
+    "loop_iterations": 1
+   },
+   {
+    "name": "test",
+    "message_ascii": "test",
+    "message_hex": "74657374",
+    "header_line": 1865,
+    "k": "0xd16b6ae827f17175e040871a1c7ec3500192c4c92677336ec2537acaee0008e0",
+    "k_line": 1866,
+    "r": "0xf1abb023518351cd71d881567b1ea663ed3efcf6c5132b354f28d3b0b7d38367",
+    "r_line": 1867,
+    "s": "0x19f4113742a2b14bd25926b49c649155f267e60d3814b4c0cc84250e46f0083",
+    "s_line": 1868,
+    "high_s": false,
+    "checkpoints": {
+     "h1": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+     "K1": "b0a79dc8e617941577cdda63a353077c64efb170abfd180d31b7e6e8fa651c6f",
+     "V1": "3671f73b3f17371d9360f5e4cb6475fa50f58a34e5e039ab17a1c0a1caf2ccd7",
+     "K2": "1171b589e280cd022b39666f5383281a05bf23611383273f72bbf9f1bce4ff62",
+     "V2": "47925a06ee330f7e0b83441bd4e1920c67e62b53b577566f530c71f13a838088"
+    },
+    "loop_iterations": 1
+   }
+  ]
+ },
+ "acvp": {
+  "file": "acvp-ECDSA-SigGen-FIPS186-5-internalProjection.json",
+  "vsId": 0,
+  "algorithm": "ECDSA",
+  "mode": "sigGen",
+  "revision": "FIPS186-5",
+  "tgId": 14,
+  "testType": "AFT",
+  "curve": "P-256",
+  "hashAlg": "SHA2-256",
+  "d": "0xa88c7a12e6cd3ec1467e96dfd230d654f786fa72efa43ca9632b8de5bd245cc3",
+  "qx": "0x6ea294cf3990ee50aad0b49475f4e09add8db1595485891176347514a712fe06",
+  "qy": "0xfb1ab27c16fa33e7cb7960d6ebc575742649431e9ac35ee9130bec3dacd391f2",
+  "tests": [
+   {
+    "tcId": 131,
+    "json_path": "testGroups[tgId=14].tests[tcId=131]",
+    "message_hex": "4f1b2aba5d952e434d26b9015cb17fb4ffebd0cc7a9420f1915db0a298fd925092cd66c3d6556b30dca4c1559247dcb22dbfd78fc9ffb4b5df0110c8c50be70f7b4c483964ad74d67b99cc2f4a00f2a12575ae800c0e9cda06cb714a2ce6caa9d30b5585e80228dc3fe39d66dabb80504b3caf90b4bb1bd1d2303b8d89b3ba18",
+    "message_bytes": 128,
+    "k": "0x48fa4b5e8bb917973c25a0ada41f33821f68b650568eb144be5960da1c756aba",
+    "r": "0x642a2fea3fe1ea23ab699e5ed5568d0833b4cef596764628af9c47e23c0b400b",
+    "s": "0x3be682f265ae3db0d595128f35af41bc63cb0fc4d067cefdec95687ac2b3b5af",
+    "high_s": false
+   },
+   {
+    "tcId": 132,
+    "json_path": "testGroups[tgId=14].tests[tcId=132]",
+    "message_hex": "425f566437d30edf5662c8903e0495e442eecacdab8d156361f59efee164f58ecbf50230a105fbea59c81267b24d53526539e02c16decf4590f76932bd68a869ca7bdd9257fb1d221ae0ab7ad2a65acb285c6789cec009a987592cbe2816ca0443e40e0d187cafccc2aeec1f87569ebdb69249886deb4dd888f50f07c8dfd107",
+    "message_bytes": 128,
+    "k": "0xc6d41cc06ef8d247345219808ae4b3c3a1bdd535c380df438a75313eb315d8d7",
+    "r": "0x7cd9342364e1efd51bb8eb8f0d416c9d397f45010cc78b144ff914ba1c605008",
+    "s": "0xf134e282333f9bad16e9b022a9731ef192a42f5bee31532d22b88bdcdaa4f55b",
+    "high_s": true
+   }
+  ],
+  "note": "ACVP sigGen draws k at random; the internal projection records it, so sign-with-given-k and verification are both checkable"
+ },
+ "reference_check": "pure-Python affine ECDSA + hashlib/hmac RFC 6979: all k, r, s, Ux, Uy, qx, qy re-derived; all vectors verify",
+ "lean_files": {
+  "ECDSAP256KAT1": "sample DRBG steps a-e",
+  "ECDSAP256KAT2": "sample DRBG steps f-g",
+  "ECDSAP256KAT3": "sample nonce/sign/verify",
+  "ECDSAP256KAT4": "test DRBG steps a-e",
+  "ECDSAP256KAT5": "test DRBG steps f-g",
+  "ECDSAP256KAT6": "test nonce/sign/verify",
+  "ECDSAP256KAT7": "public keys (Jacobian and affine ladders)",
+  "ECDSAP256KAT8": "ACVP tcId 131 sign/verify",
+  "ECDSAP256KAT9": "ACVP tcId 132 sign/verify"
+ }
+}
