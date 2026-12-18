@@ -1,6 +1,6 @@
--- SPDX-License-Identifier: GPL-3.0-or-later
+-- SPDX-License-Identifier: Apache-2.0 OR MIT
 /-!
-# Postulate-free arithmetic for the SHA-256 development
+# Postulate-free arithmetic for the ECDSA P-256 development
 
 Core's `Nat.div_eq`, `Nat.mod_eq`, `Nat.add_mod`, `Nat.mul_mod`, `Nat.sub_add_cancel`,
 `List.length_append`, ... carry a logical postulate (they are proved with automation tactics).

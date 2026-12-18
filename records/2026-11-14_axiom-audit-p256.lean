@@ -1,4 +1,4 @@
--- 2026-11-14: per-declaration axiom check of every theorem in lean/ (generated from the sources; method as stated in STATUS.json)
+-- 2026-11-14: per-declaration axiom check of every theorem in lean/ (generated from the sources)
 import ECDSAP256
 import ECDSAP256Arith
 import ECDSAP256KAT1

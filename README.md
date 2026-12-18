@@ -1,28 +1,35 @@
-# ECDSA over P-256 with RFC 6979 nonces in Lean 4, closed by kernel computation
+# ECDSA P-256 in Lean 4
 
-ECDSA over P-256 (secp256r1) as specified in FIPS 186-5 and SP 800-186, with deterministic nonces per RFC 6979, implemented in Lean 4 (v4.34.0) with no Mathlib dependency. Every result in this repository is a theorem checked by the Lean kernel.
+ECDSA over the NIST P-256 curve (FIPS 186-5, SP 800-186) with deterministic nonces from RFC 6979, written in Lean 4 (v4.34.0) without Mathlib.
 
-## Result
+## What is proved
 
-All 58 audited declarations depend on no axioms.
+58 theorems:
 
-[`records/2026-11-14_axiom-audit-p256.out`](records/2026-11-14_axiom-audit-p256.out) is the audit of 14 November 2026, produced by [`records/2026-11-14_axiom-audit-p256.lean`](records/2026-11-14_axiom-audit-p256.lean), which imports all sixteen modules of `lean/` and prints the axiom dependencies of every theorem in them.
+- 27 known-answer theorems (`lean/ECDSAP256KAT1.lean` through `lean/ECDSAP256KAT9.lean`):
+  - RFC 6979 A.2.5, SHA-256, messages "sample" and "test": the message hash, each HMAC-DRBG step, the nonce k, the signature (r, s), and that `verify` accepts that signature.
+  - ACVP FIPS 186-5 sigGen, test group 14, cases 131 and 132: (r, s) from the given k, and that `verify` accepts it.
+  - The public keys of the RFC 6979 and ACVP key pairs, computed with the Jacobian ladder and with the affine ladder.
+- 31 arithmetic lemmas on natural numbers (`lean/ECDSAP256Arith.lean`).
 
-On 17 December 2026 the library was rebuilt from these sources (18 jobs, exit 0: [`records/2026-12-17_lake-build.txt`](records/2026-12-17_lake-build.txt)) and the same driver rerun. Its output, [`records/2026-12-17_axiom-audit-p256_rerun.out`](records/2026-12-17_axiom-audit-p256_rerun.out), is byte-identical to the 14 November output: SHA-256 `075f4238adf10360fcf9f2ae4bf3a1fa7fe7a4ab58c551495361812c5d5af764`.
+The test values and where each comes from are in `lean/ECDSAP256Vectors.lean` and `ground-truths/ECDSAP256KAT.provenance.json`.
 
-## Library
+## What is not proved
 
-`ECDSAP256Params`, `ECDSAP256TablesA`, `ECDSAP256TablesX` — curve parameters and tables.
+- That `verify` rejects an invalid signature. Every verification theorem here shows a valid signature being accepted.
+- Anything about inputs other than the test values above.
 
-`ECDSAP256Sha256` — the SHA-256 used for message hashing and the RFC 6979 HMAC-DRBG.
+## Axiom audit
 
-`ECDSAP256Arith`, `ECDSAP256` — field and scalar arithmetic, point arithmetic by Jacobian and affine ladders, signing and verification.
+`records/2026-11-14_axiom-audit-p256.out` is the output of `records/2026-11-14_axiom-audit-p256.lean`, which runs `#print axioms` on all 58 theorems. Each line reads `does not depend on any axioms`.
 
-`ECDSAP256Vectors`, `ECDSAP256KAT1` … `ECDSAP256KAT9` — known-answer theorems. RFC 6979 A.2.5 "sample" and "test": the message hash, every HMAC-DRBG checkpoint, k, (r, s) and verifier acceptance. ACVP FIPS 186-5 sigGen cases. Public keys computed by both ladders.
+On 17 December 2026 the library was built from scratch (`records/2026-12-17_lake-build.txt`, exit 0) and the audit run again. `records/2026-12-17_axiom-audit-p256_rerun.out` is identical to the November output.
+
+Those runs were on the sources at commit `b092196`. Later commits change comments and README text only.
 
 ## Ground truth
 
-`ground-truths/` holds NIST FIPS 186-5, NIST SP 800-186, RFC 6979 and the ACVP ECDSA SigGen (FIPS 186-5) projection, with their SHA-256 digests in `SOURCES.sha256` and per-vector provenance in the `.provenance.json` files.
+`ground-truths/` holds FIPS 186-5, SP 800-186, RFC 6979 and the ACVP ECDSA sigGen test file, with their SHA-256 digests in `SOURCES.sha256`. Files headed "Generated" in `lean/` were written by scripts that are not in this repository; the theorems check their values.
 
 ## Build
 
@@ -31,14 +38,6 @@ lake build
 lake env lean records/2026-11-14_axiom-audit-p256.lean
 ```
 
-Toolchain is pinned in `lean-toolchain`.
-
-## Dates
-
-Sources carry their original dates of October 2026. `MANIFEST.tsv` lists SHA-256, SHA3-384 and BLAKE3 for every file; `MANIFEST.tsv.ots` is an OpenTimestamps proof over it.
-
 ## License
 
-GPL-3.0-or-later.
-
-ProofBundle
+Apache-2.0 OR MIT, at your choice; the texts are in `LICENSE-APACHE` and `LICENSE-MIT`. The documents in `ground-truths/` are published by NIST and the IETF, keep their publishers' terms, and are not covered by this license.
